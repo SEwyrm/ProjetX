@@ -1917,12 +1917,9 @@ function stop(fn){ return function(e){ e.stopPropagation(); fn(e); }; }
 
 /* accueil / invitation */
 on("createBtn","click",createRoom);
-on("goJoinBtn","click",goJoinCode);
 on("joinBtn","click",confirmJoin);
-on("hostName","keydown",function(e){ if(e.key==="Enter"){ createRoom(); } });
 on("hostName","input",function(){ lsSet("wtaName",this.value); });
 on("initialVideo","keydown",function(e){ if(e.key==="Enter"){ createRoom(); } });
-on("joinCode","keydown",function(e){ if(e.key==="Enter"){ goJoinCode(); } });
 on("joinName","keydown",function(e){ if(e.key==="Enter"){ confirmJoin(); } });
 on("inviteBack","click",function(){ location.href=location.pathname; });
 
@@ -2063,3 +2060,17 @@ window.addEventListener("load",function(){
     if(stored&&stored.isHost&&stored.roomId===roomId){ recreateAsHost(stored); }
     else{ showJoinCard(); }
 });
+
+/* accueil : l'avatar suit le pseudo, Entrée passe au lien */
+(function(){
+    const nm=$("hostName"), av=$("homeAvatar"), url=$("initialVideo");
+    function paint(){
+        const v=nm.value.trim();
+        av.textContent=v?v.charAt(0).toUpperCase():"?";
+        av.style.background=v?colorForId(v):"";
+        av.classList.toggle("empty",!v);
+    }
+    nm.addEventListener("input",paint);
+    nm.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); url.focus(); } });
+    paint();
+})();

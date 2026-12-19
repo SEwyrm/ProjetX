@@ -35,96 +35,16 @@
 
 <!-- ============ ACCUEIL ============ -->
 <section id="home" class="screen hidden">
-    <div class="split">
-        <div class="intro">
-            <h1>Une seule lecture, chacun chez soi.</h1>
-            <p>Crée une salle, colle un lien YouTube ou un site, puis envoie l'invitation. La lecture, la pause et la position restent synchronisées pour tout le monde.</p>
-            <div class="timeline" aria-hidden="true"><span class="progress"></span><span class="ph p1"></span><span class="ph p2"></span><span class="ph p3"></span><span class="ph host"></span></div>
-            <p class="fine">Pas de compte. Aucune vidéo n'est envoyée : chacun charge le contenu depuis sa source, seule la position circule.</p>
-        </div>
-
-        <div class="panel">
-            <h2>Créer une salle</h2>
-            <div class="field">
-                <label for="hostName">Ton pseudo</label>
-                <input id="hostName" class="input" type="text" maxlength="20" autocomplete="off">
+    <div class="home-stage">
+        <div id="homeAvatar" class="home-avatar empty" aria-hidden="true">?</div>
+        <form class="home-form" onsubmit="return false">
+            <input id="hostName" class="home-name" type="text" maxlength="20" autocomplete="off" placeholder="Pseudo" aria-label="Pseudo">
+            <div class="home-link">
+                <input id="initialVideo" class="home-url" type="url" autocomplete="off" placeholder="Lien YouTube" aria-label="Lien YouTube">
+                <button id="createBtn" class="home-go" type="button" aria-label="Créer la salle" title="Créer la salle"><span class="ic" data-i="send"></span></button>
             </div>
-            <div class="field">
-                <label for="initialVideo">Vidéo ou site (facultatif)</label>
-                <input id="initialVideo" class="input" type="url" placeholder="https://youtube.com/watch?v=…" autocomplete="off">
-                <div class="hint">YouTube, fichier .mp4, TikTok, Vimeo ou page web : le type est reconnu tout seul.</div>
-            </div>
-            <button id="createBtn" class="btn btn-primary block" type="button">Créer la salle</button>
-
-            <div class="panel-sep"></div>
-
-            <h2>Rejoindre une salle</h2>
-            <div class="row">
-                <input id="joinCode" class="input" type="text" maxlength="60" placeholder="Code ou lien d'invitation" autocomplete="off" autocapitalize="characters" aria-label="Code ou lien d'invitation">
-                <button id="goJoinBtn" class="btn btn-quiet" type="button">Rejoindre</button>
-            </div>
-        </div>
+        </form>
     </div>
-
-<!-- ============ PRÉSENTATION (sous le formulaire, sur l'accueil) ============ -->
-<div class="presentation">
-
-    <section class="preview" aria-label="Aperçu d'une salle">
-        <div class="preview-frame">
-            <div class="preview-screen">
-                <div class="preview-video">
-                    <span class="preview-time">00:42:10</span>
-                    <div class="preview-bar"><span></span></div>
-                </div>
-            </div>
-            <div class="preview-people">
-                <div class="person"><span class="avatar host" style="background:#e8465f">S</span><div class="person-main"><b>Sam</b><small>hôte · pilote la lecture</small></div><span class="sync-ok">Synchro</span></div>
-                <div class="person"><span class="avatar" style="background:#8b5cf6">L</span><div class="person-main"><b>Léa</b><small>suit l'hôte</small></div><span class="sync-ok">Synchro</span></div>
-                <div class="person"><span class="avatar" style="background:#06b6d4">T</span><div class="person-main"><b>Tom</b><small>suit l'hôte · 0,2 s de décalage</small></div><span class="sync-ok">Synchro</span></div>
-            </div>
-        </div>
-        <div class="preview-copy">
-            <h2>Une seule position, pour tout le monde.</h2>
-            <p>Quand l'hôte met en pause, tout le monde se met en pause. Quand quelqu'un revient en arrière, la salle suit. Chacun garde son propre écran, sa langue et ses sous-titres.</p>
-        </div>
-    </section>
-
-    <section class="features" aria-label="Fonctionnalités">
-        <div class="feature">
-            <h3>Vos sources, pas les nôtres</h3>
-            <p>YouTube, fichiers vidéo directs (.mp4, .webm), Vimeo, TikTok ou pages web. Aucune vidéo ne transite par nos serveurs : chacun la charge depuis sa source, seule la position circule entre les participants.</p>
-        </div>
-        <div class="feature">
-            <h3>L'hôte décide qui pilote</h3>
-            <p>Par défaut, seul l'hôte lance, met en pause ou change de lien. Il peut ouvrir la lecture aux invités d'un clic, et la refermer à tout moment.</p>
-        </div>
-        <div class="feature">
-            <h3>La salle survit à son hôte</h3>
-            <p>Si l'hôte ferme l'onglet, le participant arrivé en premier reprend la salle avec le même code et les mêmes liens. Personne n'a besoin de recommencer.</p>
-        </div>
-        <div class="feature">
-            <h3>Un chat qui reste léger</h3>
-            <p>Réponses, réactions, modifications et GIF. Les messages ne sont conservés que le temps de la séance, dans la salle, puis effacés.</p>
-        </div>
-    </section>
-
-    <section class="notes" aria-label="Confidentialité et limites">
-        <div>
-            <h3>Ce qu'on ne fait pas</h3>
-            <p>Pas de compte, pas de publicité, pas d'historique de visionnage. Les pseudos et les messages restent dans la salle, sur les appareils des participants.</p>
-        </div>
-        <div>
-            <h3>Ce qu'il faut savoir</h3>
-            <p>La connexion passe directement entre les navigateurs. Certains sites (Netflix, Amazon, banques…) refusent l'affichage intégré : utilisez alors « Ouvrir ».</p>
-        </div>
-    </section>
-
-    <footer class="site-foot">
-        <span class="brand-small">ProjetX</span>
-        <span>Regarder ensemble, synchronisé.</span>
-    </footer>
-
-</div>
 </section>
 
 <!-- ============ INVITATION ============ -->
