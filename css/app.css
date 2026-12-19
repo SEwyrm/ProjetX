@@ -405,3 +405,104 @@ input.seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background
     .feature:nth-child(odd){padding-right:0;border-right:0;}
     .feature:nth-child(even){padding-left:0;}
 }
+
+/* =========================================================
+   Direction 2 : salle de projection
+   Encre bleutée, ambre de projecteur, titres en serif.
+   Les écrans s'ouvrent comme un rideau.
+========================================================= */
+:root{
+    --bg:#0b1118;
+    --sunken:#080d13;
+    --surface:#111a24;
+    --surface-2:#172330;
+    --surface-3:#203042;
+    --line:rgba(242,234,217,.09);
+    --line-2:rgba(242,234,217,.18);
+    --text:#f2ead9;
+    --dim:#97a2ae;
+    --faint:#5d6977;
+    --accent:#ffb020;
+    --accent-hover:#ffc24f;
+    --accent-soft:rgba(255,176,32,.13);
+    --accent-line:rgba(255,176,32,.5);
+    --host:#ffb020;
+    --ok:#7bd88f;
+    --link:#9fd0ff;
+    --danger:#ff8a7a;
+    --r-s:4px;
+    --r-m:999px;
+    --r-l:4px;
+    --ease:cubic-bezier(.7,0,.2,1);
+    --font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+}
+body{font-family:var(--font);}
+.brand{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em;}
+.mark{background:var(--accent);color:#1a1206;border-radius:50%;}
+.btn{border-radius:999px;}
+.btn-primary{color:#1a1206;font-weight:700;}
+.btn-quiet{border-color:var(--line-2);}
+.input{border:0;border-bottom:1px solid var(--line-2);border-radius:0;background:transparent;padding:0 0 10px;height:auto;min-height:40px;font-size:16px;}
+.input:focus{border-color:var(--accent);box-shadow:none;}
+.field label{font-size:12px;letter-spacing:.02em;color:var(--dim);}
+.hint{font-size:12px;}
+.ibtn{border-radius:50%;}
+.room-code{border-radius:999px;letter-spacing:.14em;}
+
+/* accueil : titre en serif, formulaire en lignes */
+.split{display:flex;flex-direction:column;align-items:stretch;gap:clamp(40px,6vh,80px);min-height:0;padding:clamp(24px,7vh,80px) 0 clamp(40px,8vh,96px);}
+.intro{position:relative;}
+.intro h1{font-family:var(--display);font-weight:400;font-variation-settings:"opsz" 144,"SOFT" 40;font-size:clamp(56px,9vw,136px);line-height:.92;letter-spacing:-.035em;max-width:none;}
+.intro h1 em{font-style:italic;color:var(--accent);}
+.intro p,.intro .fine{display:none;}
+.intro .timeline{display:none;}
+.panel{background:none;border:0;padding:0;max-width:680px;justify-self:start;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:end;}
+.panel h2{grid-column:1/-1;font-family:var(--display);font-size:26px;font-weight:400;margin:0 0 8px;}
+.panel .field{grid-column:1/-1;}
+.panel .btn-primary{grid-column:1/-1;margin-top:8px;}
+.panel-sep{grid-column:1/-1;height:0;margin:40px 0 0;}
+.panel .row{grid-column:1/-1;}
+.panel-sep + h2{margin-top:32px;}
+
+/* lueur de projecteur : une seule forme, en fond de l'accueil */
+#home::before{content:"";position:fixed;top:-10vh;right:-12vw;width:70vw;height:120vh;pointer-events:none;z-index:0;background:linear-gradient(200deg,rgba(255,176,32,.09),transparent 60%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);}
+#home > *{position:relative;z-index:1;}
+
+/* invitation : code en serif, rien d'autre au-dessus */
+.invite-box{border:0;background:none;padding:0;margin-top:20px;color:var(--dim);}
+.invite-code{font-family:var(--display);font-size:clamp(40px,6vw,72px);letter-spacing:.08em;font-weight:500;}
+#invite .intro h1{font-size:clamp(48px,7vw,104px);}
+.timeline{height:20px;}
+.timeline::before{height:1px;background:var(--line-2);}
+.timeline .progress{height:3px;}
+.ph{width:12px;height:12px;background:var(--text);border-radius:2px;transform:rotate(45deg);}
+.ph.host{background:var(--accent);box-shadow:0 0 0 6px rgba(255,176,32,.15);}
+#invite .timeline{display:block;}
+
+/* présentation : colonnes ouvertes, séparées par des filets */
+.preview-frame{border-radius:4px;border-color:var(--line-2);}
+.preview-copy h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;max-width:14ch;}
+.features{border-top-color:var(--line-2);}
+.feature h3{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.01em;}
+.notes h3{font-family:var(--display);font-weight:500;font-size:20px;}
+
+/* rideau : l'écran nouveau s'ouvre depuis le centre, l'ancien se referme */
+::view-transition-old(root){animation:curtain-close .55s var(--ease) both;}
+::view-transition-new(root){animation:curtain-open .7s var(--ease) both;}
+@keyframes curtain-close{to{clip-path:inset(0 50% 0 50%);}}
+@keyframes curtain-open{from{clip-path:inset(0 50% 0 50%);}to{clip-path:inset(0 0 0 0);}}
+
+@media(max-width:899px){
+    /* téléphone : pas de texte au-dessus du formulaire, le clavier a la place */
+    .split{padding-top:20px;gap:28px;}
+    .intro{display:none;}
+    .panel{grid-template-columns:1fr;max-width:none;}
+    .panel .row{grid-template-columns:1fr auto;}
+    #home::before{display:none;}
+}
+@media(max-width:899px){
+    .split,.presentation{padding-left:20px;padding-right:20px;}
+    .panel .row{min-width:0;}
+    .panel .row .input{min-width:0;}
+}
