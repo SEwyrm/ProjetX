@@ -2061,6 +2061,7 @@ window.addEventListener("load",function(){
     else{ showJoinCard(); }
 });
 
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 /* accueil : l'avatar suit le pseudo, Entrée passe au lien */
 (function(){
     const nm=$("hostName"), av=$("homeAvatar"), url=$("initialVideo");
